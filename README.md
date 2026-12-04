@@ -1,230 +1,186 @@
 # 🏦 Virtual Banking System
 
-A full-stack Virtual Banking System developed using **Java Spring Boot, MySQL, and HTML, CSS, and JavaScript**. The application provides a digital banking experience with dedicated functionalities for customers and administrators, including account management, fund transfers, deposits, withdrawals, and transaction tracking.
+A Java-based Virtual Banking System developed using Spring Boot and MySQL. The project demonstrates backend application development, database integration and REST-based web application architecture.
 
----
+## 🚀 Overview
 
-## 📌 Project Overview
+The Virtual Banking System is a software development project designed around the concept of digital banking.
 
-The Virtual Banking System is designed to simulate essential banking operations through a web-based application. It provides customers with an interface to manage their accounts and perform financial transactions, while administrators can manage customer accounts and monitor administrative activities.
+It uses Java and Spring Boot to build the backend application, Spring Data JPA for database interaction and MySQL for persistent data storage.
 
-The project follows a layered backend architecture using Spring Boot and Spring Data JPA, with MySQL for persistent data storage.
+The project demonstrates how Java-based backend technologies can be used to develop and organize a banking application.
 
-## ✨ Features
+## ✨ Project Highlights
 
-### 👤 Customer Module
-
-- User Registration and Login
-- Deposit Money
-- Withdraw Money
-- Transfer Funds to Another Customer
-- View Account Balance
-- View Account Details
-- View Transaction History (Passbook)
-- Update Personal Information
-- Change Password
-
-### 🛡️ Administrator Module
-
-- Add New Customer Accounts
-- Delete Customer Accounts
-- View All Registered Customers
-- Search Customer Records
-- Sort Customers by Account Fields
-- View Administrative History
+- **Spring Boot Backend:** Java-based backend application.
+- **Database Integration:** MySQL database connectivity.
+- **Spring Data JPA:** Database interaction and persistence.
+- **REST Web Application:** Backend development using Spring Web.
+- **Lombok Integration:** Reduces repetitive Java boilerplate code.
+- **Maven Build Management:** Dependency management and project building.
+- **Layered Application Development:** Supports structured Java application development.
 
 ## 🛠️ Tech Stack
 
 | Technology | Purpose |
 |---|---|
-| Java 17 | Backend Programming Language |
-| Spring Boot 3.5.9 | Backend Framework |
-| Spring Data JPA | Database Operations |
-| MySQL | Relational Database |
-| Lombok | Reducing Boilerplate Code |
-| Maven | Build and Dependency Management |
-| HTML5 | Frontend Structure |
-| CSS3 | Frontend Styling |
-| JavaScript | Frontend Functionality |
+| Java 17 | Backend programming language |
+| Spring Boot 3.5.9 | Backend application framework |
+| Spring Web | Web application development |
+| Spring Data JPA | Database interaction |
+| MySQL | Relational database |
+| Hibernate | JPA implementation |
+| Lombok | Reduces boilerplate code |
+| Maven | Build and dependency management |
+| Git & GitHub | Version control |
 
-## 🏗️ Project Structure
+## 📂 Project Structure
 
 ```text
-VirtualBankingSystem/
+Virtual-BankingSystem/
 │
-├── src/
-│   ├── main/
-│   │   ├── java/com/vbs/demo/
-│   │   │   ├── controller/       # REST API Controllers
-│   │   │   ├── dto/              # Request and Response Models
-│   │   │   ├── models/           # JPA Entity Classes
-│   │   │   ├── repositories/     # Database Repositories
-│   │   │   └── VbsApplication.java
-│   │   │
-│   │   └── resources/
-│   │       └── static/           # HTML, CSS and JavaScript Files
-│   │
-│   └── test/
-│       └── java/com/vbs/demo/    # Test Classes
-│
-├── pom.xml                       # Maven Configuration
-├── mvnw                          # Maven Wrapper (Linux/macOS)
-├── mvnw.cmd                      # Maven Wrapper (Windows)
-└── README.md
+└── VirtualBankingSystem-17/
+    │
+    ├── src/
+    │   ├── main/
+    │   │   ├── java/
+    │   │   │   └── com/vbs/demo/
+    │   │   │
+    │   │   └── resources/
+    │   │
+    │   └── test/
+    │
+    ├── pom.xml
+    └── README.md
 ```
 
-## ⚙️ Prerequisites
+## ⚙️ Installation and Setup
 
-Before running the project, make sure you have installed:
+### Prerequisites
 
-- JDK 17 or later
-- Maven 3.6 or later
-- MySQL 8 or later
+- Java Development Kit (JDK) 17
+- MySQL Server
+- Maven
+- IDE such as IntelliJ IDEA, Eclipse or Visual Studio Code
 - Git
-- An IDE such as IntelliJ IDEA, Eclipse, or VS Code
 
-## 🗄️ Database Configuration
+### 1. Clone the Repository
 
-### Step 1: Create the Database
-
-Open MySQL Workbench or your MySQL terminal and execute:
-
-```sql
-CREATE DATABASE vbs;
+```bash
+git clone https://github.com/Manasvi1708/Virtual-BankingSystem.git
 ```
 
-### Step 2: Configure Database Connection
+### 2. Navigate to the Project Directory
 
-Create the following file:
+```bash
+cd Virtual-BankingSystem/VirtualBankingSystem-17
+```
 
-`src/main/resources/application.properties`
+### 3. Configure MySQL
 
-Add the following configuration:
+1. Start your MySQL server.
+2. Create the database required by the application.
+3. Open the project's Spring Boot configuration file.
+4. Update the database URL, username and password according to your local MySQL configuration.
+
+Example configuration:
 
 ```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/vbs
-spring.datasource.username=YOUR_USERNAME
-spring.datasource.password=YOUR_PASSWORD
-spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+spring.datasource.url=jdbc:mysql://localhost:3306/your_database_name
+spring.datasource.username=your_mysql_username
+spring.datasource.password=your_mysql_password
 
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 ```
 
-**Note:** Replace `YOUR_USERNAME` and `YOUR_PASSWORD` with your local MySQL credentials. Do not upload actual database credentials to GitHub.
+Replace the example values with the database settings required by your application. Keep credentials private and do not commit them to GitHub.
 
-## 🚀 Installation and Setup
+### 4. Build the Application
 
-### Step 1: Clone the Repository
-
-```bash
-git clone https://github.com/varadbaraskar27-blip/VirtualBankingSystem.git
-```
-
-### Step 2: Navigate to the Project Directory
+Using Maven:
 
 ```bash
-cd VirtualBankingSystem
+mvn clean install
 ```
 
-### Step 3: Configure the Database
-
-Create the `vbs` database and configure your MySQL credentials in `application.properties` as explained above.
-
-### Step 4: Run the Application
-
-**Windows:**
+### 5. Run the Application
 
 ```bash
-mvnw.cmd spring-boot:run
+mvn spring-boot:run
 ```
 
-**Linux / macOS:**
-
-```bash
-./mvnw spring-boot:run
-```
-
-### Step 5: Access the Application
-
-Once the application starts successfully, open your browser and visit:
+Alternatively, run the main Spring Boot application class:
 
 ```text
-http://localhost:8080/home.html
+VbsApplication.java
 ```
 
-## 🔗 API Overview
+### 6. Access the Application
 
-The application exposes REST APIs for customer and administrator operations.
+Once the Spring Boot application starts successfully, access the configured application endpoint through your browser or API testing tool.
 
-| HTTP Method | Endpoint | Description |
-|---|---|---|
-| POST | `/register` | Register a new customer |
-| POST | `/login` | Authenticate a user |
-| GET | `/get-details/{id}` | Retrieve account details |
-| POST | `/update` | Update account information |
-| POST | `/deposit` | Deposit funds |
-| POST | `/withdraw` | Withdraw funds |
-| POST | `/transfer` | Transfer funds |
-| GET | `/passbook/{id}` | Retrieve transaction history |
-| GET | `/users` | Retrieve all customers |
-| POST | `/add/{adminId}` | Add a customer as administrator |
-| DELETE | `/delete-user/{userId}/admin/{adminId}` | Delete a customer |
+The default Spring Boot HTTP port is 8080 unless configured differently.
+
+## 🗄️ Database Integration
+
+The application uses MySQL as its relational database.
+
+Spring Data JPA is used to manage database interactions through Java persistence functionality.
+
+Database configuration is maintained in the Spring Boot application configuration.
+
+## 🏗️ Application Architecture
+
+The application follows a Java Spring Boot backend architecture.
+
+```text
+       Client / API Request
+                |
+                v
+       Spring Boot Application
+                |
+                v
+          Spring Web
+                |
+                v
+       Application Components
+                |
+                v
+       Spring Data JPA
+                |
+                v
+             MySQL
+```
 
 ## 🧪 Testing
 
-To execute the available test suite, run:
+The project includes Spring Boot testing dependencies.
 
-**Windows:**
-
-```bash
-mvnw.cmd test
-```
-
-**Linux / macOS:**
+To execute the available tests using Maven:
 
 ```bash
-./mvnw test
+mvn test
 ```
-
-## 🔒 Security Notice
-
-This project is developed for educational and learning purposes.
-
-The current implementation has certain security limitations:
-
-- Authentication credentials are stored and compared directly.
-- CORS currently allows requests from all origins.
-- API routes do not enforce server-side authorization.
-
-Therefore, this application should not be used to process real financial data or deployed as a production banking system without implementing appropriate security measures.
-
-Recommended improvements include:
-
-- Password hashing using BCrypt.
-- JWT-based authentication.
-- Role-Based Access Control (RBAC).
-- Server-side authorization.
-- Input validation and secure error handling.
-- Proper database transaction management.
 
 ## 🔮 Future Enhancements
 
-- Implement secure authentication and authorization.
-- Integrate OTP-based verification.
-- Generate downloadable PDF transaction statements.
-- Improve transaction security and validation.
-- Enhance the user interface and dashboard.
-- Add advanced transaction analytics.
+- Improved user authentication and authorization.
+- Enhanced account management functionality.
+- Transaction management and history.
+- Improved input validation and error handling.
+- Enhanced security features.
+- Better reporting and dashboard functionality.
+- Automated testing and performance improvements.
 
-## 👨‍💻 Author
+## 👩‍💻 Author
 
 **Manasvi Mahesh Gome**
 
 Computer Engineering Student
 
-GitHub: https://github.com/Manasvi1708
+GitHub: [@Manasvi1708](https://github.com/Manasvi1708)
 
-⭐ If you find this project interesting, consider giving the repository a star!
+## 📄 License
 
-**Built with Java, Spring Boot, MySQL, and a passion for software development.**
+Developed for educational and learning purposes.
